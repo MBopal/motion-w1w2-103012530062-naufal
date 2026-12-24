@@ -112,6 +112,43 @@ class FoodShowcasePage extends StatelessWidget {
                   ],
                 ),
               ),
+
+              const SizedBox(height: 22),
+
+              // 3. Food Item List Section
+              Text(
+                catalogHeader.sectionTitle,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              for (final food in favoriteFoods) _buildFoodCard(food),
+
+              const SizedBox(height: 16),
+
+              // 4. Bottom Primary Action Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => debugPrint(
+                    'Aksi utama ditekan: ${catalogHeader.ctaLabel} ($totalMenu item tampil)',
+                  ),
+                  icon: const Icon(Icons.restaurant_menu),
+                  label: Text(catalogHeader.ctaLabel),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.deepOrange,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -141,6 +178,108 @@ class FoodShowcasePage extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildFoodCard(FoodItem food) {
+    final IconData icon = categoryIcons[food.category] ?? Icons.fastfood;
+    final Color accentColor = categoryColors[food.category] ?? Colors.grey;
+    final bool isTopPick = food.rating >= 4.7;
+    final Color statusColor = isTopPick ? Colors.amber.shade800 : Colors.teal;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: accentColor.withAlpha(30),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: accentColor, size: 28),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  food.name,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${food.category} • ${formatRupiah(food.price)}',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Icon(Icons.star, size: 15, color: statusColor),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${food.rating} (${getRatingStatus(food.rating)})',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: statusColor,
+                      ),
+                    ),
+                    if (food.badge != null) ...[
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.deepOrange.withAlpha(25),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          food.badge!,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.deepOrange,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          OutlinedButton(
+            onPressed: () => debugPrint(
+              'Memilih menu: ${food.name} (${formatRupiah(food.price)})',
+            ),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: const Text('Pilih'),
+          ),
+        ],
+      ),
     );
   }
 }
