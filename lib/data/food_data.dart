@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/food_model.dart';
 
 const CatalogHeader catalogHeader = CatalogHeader(
-  shopName: "Naufal's Food Picks",
+  shopName: "My Food Picks",
   tagline: 'Kurasi Kuliner Favorit Bandung',
   imagePath: 'assets/images/food_banner.png',
   description: null,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'data/food_data.dart';
 import 'models/food_model.dart';
 import 'widgets/catalog_cta_button.dart';
@@ -76,14 +77,14 @@ class FoodShowcasePage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    '$totalMenu Menu',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFFEA6A24),
-                    ),
-                  ),
+                  // Text(
+                  //   '$totalMenu Menu',
+                  //   style: const TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w600,
+                  //     color: Color(0xFFEA6A24),
+                  //   ),
+                  // ),
                 ],
               ),
               const SizedBox(height: 14),

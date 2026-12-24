@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/food_model.dart';
 
 class CatalogHeaderCard extends StatelessWidget {
@@ -30,14 +31,14 @@ class CatalogHeaderCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    header.tagline,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: mutedInk,
-                    ),
-                  ),
+                  // Text(
+                  //   header.tagline,
+                  //   style: const TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w600,
+                  //     color: mutedInk,
+                  //   ),
+                  // ),
                   const SizedBox(height: 4),
                   Text(
                     header.shopName,
@@ -79,32 +80,31 @@ class CatalogHeaderCard extends StatelessWidget {
         const SizedBox(height: 20),
 
         // Hero section label
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Pilihan Hari Ini',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: darkInk,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              'Bandung',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: accentOrange.withAlpha(230),
-              ),
-            ),
-          ],
-        ),
-
+        // Row(
+        //   children: [
+        //     const Expanded(
+        //       child: Text(
+        //         'Daftar Menu Favorit',
+        //         maxLines: 1,
+        //         overflow: TextOverflow.ellipsis,
+        //         style: TextStyle(
+        //           fontSize: 16,
+        //           fontWeight: FontWeight.w800,
+        //           color: darkInk,
+        //         ),
+        //       ),
+        //     ),
+        //     const SizedBox(width: 8),
+        //     // Text(
+        //     //   'Bandung',
+        //     //   style: TextStyle(
+        //     //     fontSize: 13,
+        //     //     fontWeight: FontWeight.w600,
+        //     //     color: accentOrange.withAlpha(230),
+        //     //   ),
+        //     // ),
+        //   ],
+        // ),
         const SizedBox(height: 12),
 
         // Photographic Hero Banner Card with dark gradient overlay
@@ -126,10 +126,7 @@ class CatalogHeaderCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(
-                  header.imagePath,
-                  fit: BoxFit.cover,
-                ),
+                Image.asset(header.imagePath, fit: BoxFit.cover),
                 // Multi-stop dark gradient for effortless white-text legibility
                 const DecoratedBox(
                   decoration: BoxDecoration(
@@ -191,7 +188,7 @@ class CatalogHeaderCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'Kuliner Andalan',
+                        'Makanan saya sebagai anak kos🥲',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -201,8 +198,7 @@ class CatalogHeaderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        header.description ??
-                            'Kumpulan menu andalan yang wajib dicoba saat lapar melanda.',
+                        header.description ?? 'Kumpulan menu andalan yang wajib dicoba saat duit udah seret ni.',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -212,24 +208,24 @@ class CatalogHeaderCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.local_fire_department_rounded,
-                            size: 15,
-                            color: Colors.orange.shade300,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            '$totalMenu menu terkurasi',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
+                      // Row(
+                      //   children: [
+                      //     Icon(
+                      //       Icons.local_fire_department_rounded,
+                      //       size: 15,
+                      //       color: Colors.orange.shade300,
+                      //     ),
+                      //     const SizedBox(width: 5),
+                      //     Text(
+                      //       '$totalMenu menu terkurasi',
+                      //       style: const TextStyle(
+                      //         fontSize: 12,
+                      //         fontWeight: FontWeight.w600,
+                      //         color: Colors.white,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                 ),
