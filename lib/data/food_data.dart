@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/food_model.dart';
 
 const CatalogHeader catalogHeader = CatalogHeader(
-  shopName: "Naufal's Food Picks",
+  shopName: "My Food Picks",
   tagline: 'Kurasi Kuliner Favorit Bandung',
   imagePath: 'assets/images/food_banner.png',
   description: null,
@@ -11,15 +12,15 @@ const CatalogHeader catalogHeader = CatalogHeader(
 );
 
 const Map<String, IconData> categoryIcons = {
-  'Makanan Berat': Icons.rice_bowl,
-  'Mie & Kuah': Icons.ramen_dining,
-  'Camilan': Icons.bakery_dining,
+  'Makanan Berat': Icons.rice_bowl_rounded,
+  'Mie & Kuah': Icons.ramen_dining_rounded,
+  'Camilan': Icons.bakery_dining_rounded,
 };
 
 const Map<String, Color> categoryColors = {
-  'Makanan Berat': Colors.deepOrange,
-  'Mie & Kuah': Colors.teal,
-  'Camilan': Colors.amber,
+  'Makanan Berat': Color(0xFFEA6A24),
+  'Mie & Kuah': Color(0xFF0F766E),
+  'Camilan': Color(0xFFD97706),
 };
 
 const List<FoodItem> favoriteFoods = [
@@ -28,6 +29,7 @@ const List<FoodItem> favoriteFoods = [
     category: 'Makanan Berat',
     price: 22000,
     rating: 4.8,
+    imagePath: 'assets/images/ayam_geprek.jpg',
     badge: 'Pedas Nagih',
   ),
   FoodItem(
@@ -35,6 +37,7 @@ const List<FoodItem> favoriteFoods = [
     category: 'Mie & Kuah',
     price: 18000,
     rating: 4.7,
+    imagePath: 'assets/images/mie_ayam.jpg',
     badge: 'Porsi Jumbo',
   ),
   FoodItem(
@@ -42,12 +45,14 @@ const List<FoodItem> favoriteFoods = [
     category: 'Makanan Berat',
     price: 16000,
     rating: 4.5,
+    imagePath: 'assets/images/ketoprak.jpg',
   ),
   FoodItem(
     name: 'Martabak Manis Keju Cokelat',
     category: 'Camilan',
     price: 30000,
     rating: 4.9,
+    imagePath: 'assets/images/martabak.jpg',
     badge: 'Best Seller',
   ),
 ];

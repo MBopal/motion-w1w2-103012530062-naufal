@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'data/food_data.dart';
 import 'models/food_model.dart';
 import 'widgets/catalog_cta_button.dart';
@@ -17,7 +18,7 @@ class MotionShowcaseApp extends StatelessWidget {
       title: 'Motion Showcase',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorSchemeSeed: Colors.deepOrange,
+        colorSchemeSeed: const Color(0xFFEA6A24),
         useMaterial3: true,
       ),
       home: const FoodShowcasePage(),
@@ -35,47 +36,90 @@ class FoodShowcasePage extends StatelessWidget {
     final int avgPrice = calculateAveragePrice(favoriteFoods);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F9),
+      backgroundColor: const Color(0xFFFAF8F5),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Header Section
-              const CatalogHeaderCard(header: catalogHeader),
+              // 1. Editorial Greeting & Photographic Hero Banner
+              CatalogHeaderCard(
+                header: catalogHeader,
+                totalMenu: totalMenu,
+                averageRating: avgRating,
+              ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
 
-              // 2. Statistics Section (3 Columns)
+              // 2. Statistics Section (3 Airy Metric Tiles)
               CatalogStatsBar(
                 totalMenu: totalMenu,
                 averageRating: avgRating,
                 averagePrice: avgPrice,
               ),
 
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
 
-              // 3. Food Item List Section
-              Text(
-                catalogHeader.sectionTitle,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
+              // 3. Food Item 2x2 Photo Grid Section
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      catalogHeader.sectionTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1C1917),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  // Text(
+                  //   '$totalMenu Menu',
+                  //   style: const TextStyle(
+                  //     fontSize: 13,
+                  //     fontWeight: FontWeight.w600,
+                  //     color: Color(0xFFEA6A24),
+                  //   ),
+                  // ),
+                ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
 
-              for (final food in favoriteFoods)
-                FoodItemCard(
-                  food: food,
-                  onSelect: () => debugPrint(
-                    'Memilih menu: ${food.name} (${formatRupiah(food.price)})',
+              for (int i = 0; i < favoriteFoods.length; i += 2) ...[
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: FoodItemCard(
+                          food: favoriteFoods[i],
+                          onSelect: () => debugPrint(
+                            'Memilih menu: ${favoriteFoods[i].name} (${formatRupiah(favoriteFoods[i].price)})',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: i + 1 < favoriteFoods.length
+                            ? FoodItemCard(
+                                food: favoriteFoods[i + 1],
+                                onSelect: () => debugPrint(
+                                  'Memilih menu: ${favoriteFoods[i + 1].name} (${formatRupiah(favoriteFoods[i + 1].price)})',
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ),
                 ),
+                if (i + 2 < favoriteFoods.length) const SizedBox(height: 12),
+              ],
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
 
               // 4. Bottom Primary Action Button
               CatalogCtaButton(

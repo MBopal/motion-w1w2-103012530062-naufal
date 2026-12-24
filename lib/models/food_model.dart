@@ -21,6 +21,7 @@ class FoodItem {
   final String category;
   final int price;
   final double rating;
+  final String imagePath;
   final String? badge;
 
   const FoodItem({
@@ -28,6 +29,7 @@ class FoodItem {
     required this.category,
     required this.price,
     required this.rating,
+    required this.imagePath,
     this.badge,
   });
 }
