@@ -1,17 +1,14 @@
-# motion_showcase
+# Motion Showcase — Katalog Favorit Mini (Kuliner)
 
-A new Flutter project.
+Tugas Gabungan Week 1 & Week 2 — Motion Showcase
 
-## Getting Started
+## Identitas
+- **Nama Lengkap:** Muhammad Naufal
+- **NIM:** 103012530062
+- **Tema:** Katalog Favorit Mini — Food (Kurasi Kuliner Favorit Bandung)
 
-This project is a starting point for a Flutter application.
+## Deskripsi Singkat
+**Naufal's Food Picks** adalah aplikasi Flutter statis satu halaman yang menampilkan kurasi kuliner favorit menggunakan model data Dart (`CatalogHeader` dan `FoodItem`), null safety (`?` dan `??`), fungsi aritmatika untuk statistik otomatis (total menu, rata-rata rating, dan rata-rata harga), pemetaan ikon/warna kategori dengan `Map`, percabangan status rating, serta perulangan daftar kartu menu.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshot Aplikasi
+![Motion Showcase Preview](screenshots/preview.png)
